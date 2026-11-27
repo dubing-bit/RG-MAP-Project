@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RG-MAP builds georeferenced orthomosaics from sequential UAV imagery using GNSS-guided incremental structure from motion.">
+  <title>RG-MAP · Online UAV Orthomapping</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap navigation">
+      <a class="wordmark" href="./">RG<span>–</span>MAP</a>
+      <nav aria-label="Main navigation">
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="https://github.com/dubing-bit/RG-MAP/tree/public-release">Source ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-layout">
+        <div>
+          <h1>Build the map<br>as images arrive.</h1>
+          <p>RG-MAP uses GNSS-guided incremental structure from motion to register sequential UAV images and build a georeferenced orthomosaic during reconstruction.</p>
+          <div class="actions">
+            <a class="button" href="#method">Explore the method</a>
+            <a class="text-link" href="#results">See the results <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <a class="hero-image" href="assets/framework.jpg" aria-label="Open the full RG-MAP pipeline diagram">
+          <img src="assets/framework.jpg" alt="The RG-MAP pipeline from calibrated UAV imagery to a georeferenced orthomosaic" width="1800" height="988" fetchpriority="high">
+        </a>
+      </div>
+    </section>
+
+    <section class="wrap section" id="method">
+      <h2>Where GNSS guides reconstruction</h2>
+      <div class="method-grid">
+        <article><h3>Initialization</h3><p>Use camera separation measured by GNSS to guide seed-pair selection and initialize scale.</p></article>
+        <article><h3>Epipolar refinement</h3><p>Refine PnP camera poses using pairwise matches whose landmarks have yet to be triangulated.</p></article>
+        <article><h3>Relocalization</h3><p>Retrieve landmarks from nearby registered cameras to recover frames that failed registration.</p></article>
+        <article><h3>Local bundle adjustment</h3><p>Align the visual map to local ENU coordinates and add GNSS camera-position priors to the local solve.</p></article>
+      </div>
+    </section>
+
+    <section class="results section" id="results">
+      <div class="wrap">
+        <h2>Orthomosaics and trajectory evaluation</h2>
+        <div class="result-grid">
+          <figure>
+            <a href="assets/orthomapping.jpg"><img loading="lazy" src="assets/orthomapping.jpg" alt="Orthomosaics from agricultural, urban, industrial and mountainous UAV sequences" width="1920" height="1550"></a>
+            <figcaption>Georeferenced mosaics across UAV sequences.</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/accuracy-vs-time.jpg"><img loading="lazy" src="assets/accuracy-vs-time.jpg" alt="Log-scale comparison of absolute trajectory error and processing time per frame for five methods" width="930" height="870"></a>
+            <figcaption>Absolute trajectory error and processing time per frame. Open either figure to view details.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section docs">
+      <h2>Run RG-MAP</h2>
+      <p>Use the Windows desktop app for interactive mapping or run the same reconstruction and export pipeline from the command line. The source and manuals require access to the RG-MAP repository.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/dubing-bit/RG-MAP/tree/public-release#快速开始">Build instructions ↗</a>
+        <a class="text-link" href="https://github.com/dubing-bit/RG-MAP/blob/public-release/docs/Command_Line.md">CLI reference ↗</a>
+        <a class="text-link" lang="zh-CN" href="https://github.com/dubing-bit/RG-MAP/blob/public-release/docs/User_Manual.md">中文使用手册 ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a class="wordmark" href="./">RG<span>–</span>MAP</a><a href="https://github.com/dubing-bit/RG-MAP/tree/public-release">RG-MAP source ↗</a></div></footer>
+</body>
+</html>
